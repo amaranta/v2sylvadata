@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sylvadata · Nivel 2 · Diagnóstico con datos básicos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --verde: #1A6B4A;
+            --verde-l: #E8F4EE;
+            --verde-m: #2D8C63;
+            --acento: #C85A1A;
+            --carbon: #1E1E1E;
+            --gris: #6B7280;
+            --gris-l: #F4F5F6;
+            --borde: #D1D5DB;
+            --blanco: #FFFFFF;
+            --fondo: #FAFAF8;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--fondo);
+            color: var(--carbon);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: var(--blanco);
+            border-radius: 1.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        header {
+            background: var(--carbon);
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #E8F4EE;
+        }
+        .nivel-badge {
+            display: inline-block;
+            background: var(--acento);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+        .main-content { padding: 2rem; }
+        .step { display: none; }
+        .step.visible { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .form-group { margin-bottom: 1rem; }
+        label { font-weight: 600; display: block; margin-bottom: 0.25rem; font-size: 0.85rem; }
+        input, textarea {
+            width: 100%;
+            padding: 0.65rem;
+            border: 1px solid var(--borde);
+            border-radius: 0.75rem;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+        textarea { min-height: 70px; resize: vertical; }
+        .progress { display: flex; gap: 4px; margin-bottom: 2rem; }
+        .progress-step { height: 3px; flex: 1; background: var(--borde); transition: all 0.3s; }
+        .progress-step.active { background: var(--verde); }
+        .progress-step.done { background: var(--verde-m); }
+        button {
+            background: var(--verde);
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+        button:hover { background: var(--verde-m); }
+        .btn-secondary { background: transparent; color: var(--gris); border: 1px solid var(--borde); }
+        .nav { display: flex; justify-content: space-between; margin-top: 2rem; }
+        .report-box {
+            background: var(--verde-l);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border-left: 4px solid var(--verde);
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--verde);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .section-title:first-of-type { margin-top: 0; }
+        .badge {
+            display: inline-block;
+            background: var(--carbon);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-right: 8px;
+        }
+        .tecnic { background: var(--blanco); padding: 1rem; border-radius: 0.75rem; margin: 0.75rem 0; border: 1px solid var(--borde); }
+        .sencillo { background: #FFF8ED; border-left: 4px solid var(--acento); padding: 1rem; border-radius: 0.75rem; margin: 0.75rem 0; }
+        .sencillo i { color: var(--acento); font-style: normal; font-weight: 500; }
+        .footer { text-align: center; padding: 1rem; font-size: 0.7rem; color: var(--gris); border-top: 1px solid var(--borde); }
+        .demo-note { background: #FFF8ED; border: 1px solid #FDDCBF; border-radius: 0.75rem; padding: 0.75rem; margin-bottom: 1.5rem; font-size: 0.8rem; }
+        @media print { .progress, .nav, .demo-note, .footer, header { display: none; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <div class="logo">Sylvadata · De la pregunta a la decisión</div>
+        <div class="nivel-badge">Nivel 2 · Diagnóstico con datos básicos (Analytics y redes)</div>
+    </header>
+    <div class="main-content">
+        <div class="demo-note">
+            💡 <strong>Demo con datos reales de una ONG</strong><br>
+            Esta demo muestra cómo Sylvadata analiza datos básicos (Analytics, redes sociales) y genera un diagnóstico táctico con alertas y una recomendación prioritaria.
+        </div>
+
+        <div class="progress" id="progress">
+            <div class="progress-step active"></div>
+            <div class="progress-step"></div>
+            <div class="progress-step"></div>
+        </div>
+
+        <div id="step1" class="step visible">
+            <h3>📋 Paso 1 · Tu organización</h3>
+            <div class="form-group">
+                <label>Nombre de la organización</label>
+                <input type="text" id="orgName" value="Federación X">
+            </div>
+            <div class="form-group">
+                <label>¿A qué te dedicas? (misión)</label>
+                <textarea id="orgMision">Apoyamos a personas afectadas por una enfermedad crónica y sus familias para mejorar su calidad de vida e impulsar la investigación hacia la cura.</textarea>
+            </div>
+            <div class="form-group">
+                <label>¿Quién es tu público objetivo?</label>
+                <textarea id="orgPublico">Personas de 30-50 años, preocupadas por la salud y la investigación, con capacidad de donación periódica.</textarea>
+            </div>
+            <div class="nav"><button id="toStep2">Siguiente →</button></div>
+        </div>
+
+        <div id="step2" class="step">
+            <h3>📊 Paso 2 · Tus datos básicos</h3>
+            <div class="form-group">
+                <label>Pega aquí tus datos de Analytics y/o redes sociales</label>
+                <textarea id="datos" rows="8">WEB (Analytics):
+- Visitas totales: 222.774 (vs 593.509 mismo período 2023, -62%)
+- Usuarios: 94.941
+- Tasa de rebote: 51%
+- Tráfico desde newsletter: 4.221 visitas
+
+REDES SOCIALES:
+- Twitter/X: 20.841 seguidores. Impresiones: 469.700. Me gusta: 8.752.
+- Facebook: 46.757 seguidores. Alcance orgánico: 546.500.
+- Instagram: 22.835 seguidores (+2.198 nuevos, +10,7%). Alcance: 663.700. Me gusta: 170.041.
+- LinkedIn: 2.415 seguidores (+184 nuevos).</textarea>
+                <small>Puedes copiar y pegar directamente de Google Analytics, Meta Business Suite, etc.</small>
+            </div>
+            <div class="nav">
+                <button class="btn-secondary" id="backStep1">← Atrás</button>
+                <button id="toStep3">Siguiente →</button>
+            </div>
+        </div>
+
+        <div id="step3" class="step">
+            <h3>⚡ Paso 3 · ¿Qué necesitas decidir?</h3>
+            <div class="form-group">
+                <label>Decisión que necesita tomar dirección</label>
+                <textarea id="decision">¿Seguimos invirtiendo en Twitter/X o redirigimos recursos a Instagram y newsletter?</textarea>
+            </div>
+            <div class="nav">
+                <button class="btn-secondary" id="backStep2">← Atrás</button>
+                <button id="generateBtn">Generar informe →</button>
+            </div>
+        </div>
+
+        <div id="resultado" class="step">
+            <h3>📊 Diagnóstico táctico · Sylvadata Nivel 2</h3>
+            <div id="reportContent" class="report-box"></div>
+            <div class="nav">
+                <button class="btn-secondary" id="resetBtn">🔄 Nuevo diagnóstico</button>
+                <button onclick="window.print()">🖨️ Imprimir / PDF</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer">Una herramienta de <strong>Amaranta Martín</strong> · Comunicación estratégica + IA</div>
+</div>
+
+<script>
+    function mostrarInforme() {
+        const orgName = document.getElementById('orgName').value;
+        const datos = document.getElementById('datos').value;
+        const decision = document.getElementById('decision').value;
+
+        let bloqueo = "Caída de tráfico web orgánico sin causa aparente. El descenso del 62% en visitas web es el dato más preocupante y debe ser la prioridad de análisis.";
+        let canal = "Twitter/X muestra bajo engagement. Instagram crece en seguidores (+10,7%) y tiene mejor interacción.";
+        let primer_paso = "Realizar un diagnóstico SEO/GEO para identificar el origen de la caída del tráfico web. Coste: 0€ si se hace con herramientas internas.";
+        let recomendacion = "Redirigir el tiempo de Twitter/X hacia Instagram y newsletter durante 30 días. Opción de taller para planificar esta transición —consultar presupuesto—.";
+
+        const contenido = `
+            <div class="section-title"><span class="badge">🎯</span> Principal alerta identificada</div>
+            <div class="tecnic">${bloqueo}</div>
+            <div class="sencillo"><i>🤝 En otras palabras:</i> Tu web ha perdido más de la mitad de las visitas que tenía el año pasado. Es como si de repente tu tienda estuviera en una calle secundaria: sigue ahí, pero la gente no la encuentra. Antes de invertir en publicidad, hay que entender por qué ha pasado esto.</div>
+
+            <div class="section-title"><span class="badge">📊</span> Rendimiento de canales</div>
+            <div class="tecnic">${canal}</div>
+            <div class="sencillo"><i>🤝 En otras palabras:</i> Twitter te está dando poco a cambio de tu tiempo. Instagram, en cambio, crece. Es como tener dos puestos en un mercadillo: uno está en una esquina muerta y el otro en el centro.</div>
+
+            <div class="section-title"><span class="badge">👣</span> Primer paso (coste 0€)</div>
+            <div class="tecnic">${primer_paso}</div>
+            <div class="sencillo"><i>🤝 En otras palabras:</i> Antes de mover ficha, asegúrate de saber por qué has perdido tanto tráfico web. Puede ser un problema técnico, de posicionamiento o de contenido.</div>
+
+            <div class="section-title"><span class="badge">💡</span> Recomendación prioritaria</div>
+            <div class="tecnic">${recomendacion}</div>
+            <div class="sencillo"><i>🤝 En otras palabras:</i> Deja de gastar tiempo en Twitter y pruébalo en Instagram durante un mes. Si funciona, habrás encontrado un canal mejor. Si no, vuelves al punto de partida. Si necesitas ayuda para planificarlo, podemos organizar un taller.</div>
+
+            <div class="section-title"><span class="badge">📌</span> Decisión a tomar</div>
+            <div class="tecnic"><strong>Pregunta:</strong> ${decision}<br><br><strong>Respuesta:</strong> Redirige los recursos de Twitter a Instagram durante 30 días como prueba piloto. No necesitas más presupuesto, solo reorganizar lo que ya haces. Opción de taller para diseñar la transición —consultar presupuesto—.</div>
+            <div class="sencillo"><i>🤝 En otras palabras:</i> Lo que toca es cambiar el foco: menos Twitter y más Instagram, y asegurarse de que la web vuelva a ser encontrada. Si quieres, vemos cómo organizar un taller para tomar estas decisiones con datos.</div>
+        `;
+        document.getElementById('reportContent').innerHTML = contenido;
+    }
+
+    let currentStep = 1;
+    const stepDivs = [document.getElementById('step1'), document.getElementById('step2'), document.getElementById('step3')];
+    const progressSteps = document.querySelectorAll('.progress-step');
+
+    function updateStep() {
+        stepDivs.forEach((div, i) => {
+            div.classList.toggle('visible', i+1 === currentStep);
+            progressSteps[i].classList.toggle('active', i+1 === currentStep);
+            progressSteps[i].classList.toggle('done', i+1 < currentStep);
+        });
+    }
+
+    document.getElementById('toStep2').onclick = () => { currentStep = 2; updateStep(); };
+    document.getElementById('backStep1').onclick = () => { currentStep = 1; updateStep(); };
+    document.getElementById('toStep3').onclick = () => { currentStep = 3; updateStep(); };
+    document.getElementById('backStep2').onclick = () => { currentStep = 2; updateStep(); };
+    document.getElementById('generateBtn').onclick = () => {
+        mostrarInforme();
+        stepDivs.forEach(div => div.classList.remove('visible'));
+        document.getElementById('resultado').classList.add('visible');
+        window.scrollTo(0,0);
+    };
+    document.getElementById('resetBtn').onclick = () => {
+        currentStep = 1;
+        stepDivs.forEach(div => div.classList.remove('visible'));
+        document.getElementById('resultado').classList.remove('visible');
+        document.getElementById('step1').classList.add('visible');
+        updateStep();
+        window.scrollTo(0,0);
+    };
+</script>
+</body>
+</html>
